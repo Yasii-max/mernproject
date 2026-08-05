@@ -1,20 +1,25 @@
+import { Link } from "react-router-dom";
 import "../Header.css";
 
 function Header() {
+  return (
+    <header className="header">
+      <div className="logo">
+        <h1>TrustNet</h1>
+      </div>
 
-
-    return(
-        <header className="header">
-            <div className="logo"> trustNet </div>
-            <nav className="nav">
-                <a href="#">Home</a>
-                <a href="#">How It Works</a>
-                <a href="#">Safety Tips</a>
-                <a href="#">About</a>
-
-            </nav>
-            <button className="scan-button">Scan a Link</button>
-        </header>
-    );
+      <nav>
+        <ul>
+         <li><Link to="/">Home</Link></li>
+         <li><Link to="/scanner">Scanner</Link></li>
+         <li><Link to="/report">Report</Link></li>
+         <li><Link to="/safety-tips">Safety Tips</Link></li>
+         <li><Link to="/contact">Contact</Link></li>
+          
+        </ul>
+      </nav>
+    </header>
+  );
 }
+
 export default Header;

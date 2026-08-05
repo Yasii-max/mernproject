@@ -5,9 +5,12 @@
 }
 
 body {
+  margin: 0;
+  padding: 0;
   font-family: Arial, sans-serif;
-  background: #c72407;
-}
+   background: white ;
+   color:black;
+  }
 
 /* Navbar */
 
@@ -62,7 +65,7 @@ body {
   align-items: center;
   text-align: center;
   padding: 60px 20px;
-  background: linear-gradient(135deg, #c30e0e, #030e27, #ef51ca);
+  background: linear-gradient(135deg, #c30e0e, #052d5f, #042262);
 }
 
 .hero-content {

@@ -1,31 +1,43 @@
-function Scanner() {
-    return(
-        <section className="hero">
-            <div className="hero-content">
-               <p className="tagline">Your Digital safety companion</p>
-            <h1>  
-                Stay Safe. <span>Browse Smart.</span>
-        </h1>
+ function Scanner() {
+  return (
+    <section
+      style={{
+        textAlign: "center",
+        padding: "80px 20px",
+      }}
+    >
+      <h1>Check if a Link is Safe</h1>
 
-        <p className="hero-text">
-          Check suspicious links before you trust them.
-          TrustNet helps you identify potential online scams
-          and stay safer online.
-        </p>
+      <p style={{ marginTop: "15px" }}>
+        Scan suspicious URLs and stay protected from phishing attacks.
+      </p>
 
-        <div className="scanner-box">
-          <input
-            type="text"
-            placeholder="Paste a suspicious URL here..."  />
+      <input
+        type="text"
+        placeholder="Paste URL here..."
+        style={{
+          width: "350px",
+          padding: "12px",
+          marginTop: "30px",
+          borderRadius: "8px",
+        }}
+      />
 
-          <button>Scan Link</button>
-        </div>
+      <br />
 
-        <p className="scanner-note">
-          Your safety matters. Check before you click.
-        </p>
-        </div>
-
+      <button
+        style={{
+          marginTop: "20px",
+          padding: "12px 30px",
+          background: "#38bdf8",
+          color: "white",
+          border: "none",
+          borderRadius: "8px",
+          cursor: "pointer",
+        }}
+      >
+        Scan Now
+      </button>
     </section>
   );
 }
