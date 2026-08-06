@@ -8,12 +8,12 @@ function Header() {
         <h1>TrustNet</h1>
       </div>
 
-      <nav>
+      <nav className="nav">
         <ul>
          <li><Link to="/">Home</Link></li>
          <li><Link to="/scanner">Scanner</Link></li>
          <li><Link to="/report">Report</Link></li>
-         <li><Link to="/safety-tips">Safety Tips</Link></li>
+         <li><Link to="/safetytips">Safety Tips</Link></li>
          <li><Link to="/contact">Contact</Link></li>
           
         </ul>

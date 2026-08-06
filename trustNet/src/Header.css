@@ -15,12 +15,26 @@ body{
     justify-content:space-between;
     align-items:center;
     padding:18px 60px;
-    background:#111827;
+    background:#0b1120;
+    border-bottom:2px solid #38bdf8;
+    position:sticky;
+    top:0;
+    z-index:1000;
 }
 
 .logo h1{
     color:#38bdf8;
+    font-size:52px;
+    font-weight:700;
+    letter-spacing:1px;
+    cursor:pointer;
+    transition:0.3s;
+
 }
+.logo h1:hover{
+    color:#60a5fa;
+    text-shadow:0 0 10px #38bdf8, 0 0 20px #38bdf8, 0 0 30px #38bdf8;
+
 
 nav ul{
     display:flex;
@@ -29,6 +43,7 @@ nav ul{
 }
 
 nav li{
+    list-style:none;
     cursor:pointer;
     transition:.3s;
 }
@@ -39,7 +54,13 @@ nav li:hover{
 nav a {
     color:white;
     text-decoration:none;
+    font-size:17px;
+    font-weight:500;
+    transition:0.3s;
+    padding:8px 12px;
+    border-radius:6px;
 }
 nav a:hover{
-    color:#00bfff;
+    color:#38bdf8;
+    background:rgba(56, 189, 248, 0.15);
 }

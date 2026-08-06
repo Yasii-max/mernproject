@@ -1,4 +1,9 @@
+import "./App.css";
+
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Header from "./components/Header";
+
 import Contact from "./pages/Contact";
 import Home from "./pages/Home";
 import Report from "./pages/Report";
@@ -7,6 +12,8 @@ import Scanner from "./pages/Scanner";
 function App() {
   return (
     <BrowserRouter>
+    <Header />
+
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/contact" element={<Contact />} />
@@ -15,6 +22,7 @@ function App() {
       <Route path="/scanner" element={<Scanner />} />
 
       </Routes>
+
     </BrowserRouter>
   );
 }
