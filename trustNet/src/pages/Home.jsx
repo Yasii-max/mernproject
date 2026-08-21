@@ -17,7 +17,7 @@ function Home() {
         </h1>
 
         <p className="hero-text">
-          Scan suspicious URLs and stay protected from phishing attacks.
+              Scan suspicious URLs and stay protected from phishing attacks.
         </p>
 
         <div className="scanner-box">
