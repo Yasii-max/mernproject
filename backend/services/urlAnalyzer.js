@@ -1,4 +1,4 @@
- /*
+/*
 This file is the security analysis engine for TrustNet.
 It examines different characteristics of a URL, identifies
 suspicious indicators, calculates a risk score, and returns
@@ -37,21 +37,20 @@ function analyzeURL(url) {
     indicators.push("URL is not using HTTPS");
     riskScore += 20;
   }
-//2. Check if the hostname is an IPv4 address
-const ipAddressPattern = /^(\d{1,3}\.){3}\d{1,3}$/;
 
-const isIPAddress = ipAddressPattern.test(hostname);
+  // 2. Check if the hostname is an IPv4 address
+  const ipAddressPattern = /^(\d{1,3}\.){3}\d{1,3}$/;
 
-if (isIPAddress) {
-  indicators.push(
-    "URL uses an IP address instead of a domain name"
-  );
-  riskScore += 25;
+  const isIPAddress = ipAddressPattern.test(hostname);
 
+  if (isIPAddress) {
+    indicators.push(
+      "URL uses an IP address instead of a domain name"
+    );
+    riskScore += 25;
   }
 
   // 3. Check for @ symbol
-
   if (url.includes("@")) {
     indicators.push("URL contains an @ symbol");
     riskScore += 25;
@@ -148,7 +147,40 @@ if (isIPAddress) {
     riskScore += 15;
   }
 
-  // 10. Check for unusually deep URL paths
+  // 10. Check for suspicious URL obfuscation
+  const suspiciousObfuscation =
+    /0x[0-9a-f]+|%25|%2f|%5c/i.test(url);
+
+  if (suspiciousObfuscation) {
+    indicators.push(
+      "URL may contain obfuscated or encoded characters used to hide its destination"
+    );
+    riskScore += 15;
+  }
+
+  // 11. Check for suspicious TLD
+const suspiciousTLDs = [
+  "xyz",
+  "top",
+  "click",
+  "link",
+  "buzz",
+  "work",
+  "support"
+];
+
+const domainPartsForTLD = hostname.split(".");
+const tld =
+  domainPartsForTLD[domainPartsForTLD.length - 1];
+
+if (suspiciousTLDs.includes(tld)) {
+  indicators.push(
+    "Domain uses a potentially suspicious top-level domain"
+  );
+  riskScore += 10;
+}
+
+  // 11. Check for unusually deep URL paths
   const pathParts = pathname
     .split("/")
     .filter((part) => part.length > 0);
@@ -160,7 +192,7 @@ if (isIPAddress) {
     riskScore += 10;
   }
 
-  // 11. Check for suspiciously large query strings
+  // 12. Check for suspiciously large query strings
   if (parsedURL.search.length > 150) {
     indicators.push(
       "URL contains an unusually large query string"
@@ -168,7 +200,7 @@ if (isIPAddress) {
     riskScore += 10;
   }
 
-  // 12. Check for multiple hyphens in the hostname
+  // 13. Check for multiple hyphens in the hostname
   const hyphenCount =
     (hostname.match(/-/g) || []).length;
 
@@ -195,16 +227,79 @@ if (isIPAddress) {
     riskLevel = "Low";
   }
 
+  // Explanations for security indicators
+  const explanations = {
+    "URL is not using HTTPS":
+      "The connection does not use HTTPS, so information sent to the website may not be protected during transmission.",
 
+    "URL uses an IP address instead of a domain name":
+      "Using an IP address instead of a recognizable domain can make it harder to identify the actual website destination.",
+
+    "URL contains an @ symbol":
+      "The @ symbol can make a URL confusing and may hide or misrepresent the actual destination.",
+
+    "URL is unusually long":
+      "A very long URL can make important parts of the destination harder to inspect.",
+
+    "URL contains an unusually high number of subdomains":
+      "Multiple subdomains can sometimes be used to make a suspicious address appear related to a trusted website.",
+
+    "URL uses a URL shortening service":
+      "Shortened links can hide the final destination until the link is resolved.",
+
+    "URL contains multiple security-sensitive keywords":
+      "Account, password, verification, or payment-related words can be associated with phishing when combined with other warning signals.",
+
+    "URL contains a high number of encoded characters":
+      "Heavy URL encoding can make an address difficult for users to read and inspect.",
+
+    "URL may contain obfuscated or encoded characters used to hide its destination":
+      "Some encoded or hexadecimal patterns can make the actual destination harder to understand and may be used to disguise suspicious URLs.",
+
+    "URL contains an unusually deep path":
+      "A deeply nested URL path can make the destination more difficult to examine.",
+
+    "URL contains an unusually large query string":
+      "A large query string can hide additional information and make manual URL inspection difficult.",
+
+    "Domain contains an unusually high number of hyphens":
+      "Multiple hyphens can sometimes be used in misleading or look-alike domain names.",
+
+    "Domain uses a potentially suspicious top-level domain":
+       "Some domain extensions are frequently used in suspicious or disposable websites. However, the domain extension alone does not prove that a website is malicious." 
+  };
+
+  // Create detailed findings
+  const findings = indicators.map((indicator) => ({
+    indicator,
+    explanation:
+      explanations[indicator] ||
+      "This characteristic was identified as a potential security indicator."
+  }));
+
+  // Generate recommendation
+  let recommendation =
+    "No major warning signals were detected. Still verify unfamiliar websites before sharing sensitive information.";
+
+  if (riskLevel === "Low") {
+    recommendation =
+      "Review the website carefully before entering personal information.";
+  } else if (riskLevel === "Medium") {
+    recommendation =
+      "Proceed carefully. Verify the website independently before entering passwords, payment details, or other sensitive information.";
+  } else if (riskLevel === "High" || riskLevel === "Critical") {
+    recommendation =
+      "Avoid entering sensitive information until the website and destination can be independently verified.";
+  }
+
+  // Return final analysis result
   return {
     riskScore,
     riskLevel,
-    indicators
+    indicators,
+    findings,
+    recommendation
   };
 }
 
-
 module.exports = analyzeURL;
- 
- 
- 
